@@ -37,7 +37,7 @@ model = tf.keras.Model(inputs=inputs, outputs=output)
 
 #model.summary()
 
-#Training the model
+#Training the model by first converting the dftrain dataset to string so its not object
 model.compile(
     optimizer='adam',  # Optimizer
     # Loss function to minimize
@@ -49,10 +49,11 @@ model.compile(
 print(dftrain.dtypes, y_train.dtypes)
 
 #Fits model on training data and returns a history
+dftrain = dftrain.astype("string")
 history = model.fit(
     x=dftrain,
     y=y_train,
     validation_data=(dfeval, y_eval),
     batch_size = 32,
-    epochs = 10,
+    epochs = 2,
 )

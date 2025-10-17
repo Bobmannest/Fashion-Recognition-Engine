@@ -1,13 +1,15 @@
 from common import np, pd, plt, lay, tf
 
-#Datasets
+
+# Datasets
 dftrain = pd.read_csv('https://storage.googleapis.com/tf-datasets/titanic/train.csv')
 dfeval = pd.read_csv('https://storage.googleapis.com/tf-datasets/titanic/eval.csv')
 
-#print(dftrain.head())
+# print(dftrain.head())
 y_train = dftrain.pop('survived')
 y_eval = dfeval.pop('survived')
-#print(dftrain.loc[dftrain.shape[0]-1])
+# print(dftrain.loc[dftrain.shape[0]-1])
+
 
 '''
 #people who survived
