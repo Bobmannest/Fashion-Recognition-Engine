@@ -28,7 +28,6 @@ for name in categorical:
     encoded_features.append(encoded)
 
 concatenated = tf.keras.layers.concatenate(encoded_features)
-
 x = tf.keras.layers.Dense(32, activation='relu')(concatenated)
 output = tf.keras.layers.Dense(1, activation='sigmoid')(x)
 
