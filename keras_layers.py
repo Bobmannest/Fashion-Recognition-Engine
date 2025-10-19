@@ -6,6 +6,9 @@ from tensor import dftrain, dfeval, y_train, y_eval
 categorical = ['sex', 'n_siblings_spouses', 'parch', 'class', 'deck', 'embark_town', 'alone']
 numeric = ['age', 'fare']
 
+xdict = {name: dftrain[name].astype(str).values for name in categorical}
+xdict_eval = {name: dfeval[name].astype(str).values for name in categorical}
+
 inputs = {}
 encoded_features = []
 
@@ -46,13 +49,14 @@ model.compile(
     metrics=['accuracy'],
 )
 
-print(dftrain.dtypes, y_train.dtypes)
-
 #Fits model on training data and returns a history
+print(xdict.keys())
+print([i.name.split(':')[0] for i in model.inputs])
+
 history = model.fit(
-    x=dftrain,
-    y=y_train,
-    validation_data=(dfeval, y_eval),
+    x = xdict,
+    y = y_train,
+    validation_data = (xdict_eval, y_eval),
     batch_size = 32,
-    epochs = 10,
+    epochs = 2,
 )
