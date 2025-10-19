@@ -2,7 +2,7 @@ from common import np, pd, plt, lay, tf
 from tensor import dftrain, dfeval, y_train, y_eval
 from keras_layers import categorical, numeric, model
 
-
+#Converts pandas columns to NumPy arrays and stores them in a dictionary
 xdict = {name: dftrain[name].astype(str).values for name in categorical}
 xdict_eval = {name: dfeval[name].astype(str).values for name in categorical}
 
