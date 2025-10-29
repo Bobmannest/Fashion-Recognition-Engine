@@ -1,7 +1,7 @@
 from tensorflow.keras.layers import StringLookup
 
 from common import np, pd, plt, lay, tf
-from tensor import dftrain, dfeval, y_train, y_eval
+from titanic_dataset import dftrain, dfeval, y_train, y_eval
 
 categorical = ['sex', 'n_siblings_spouses', 'parch', 'class', 'deck', 'embark_town', 'alone']
 numeric = ['age', 'fare']

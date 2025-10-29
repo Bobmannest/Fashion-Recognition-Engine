@@ -33,3 +33,5 @@ train_input_fn = make_input(dftrain, y_train)
 eval_input_fn = make_input(dfeval, y_eval, epochs = 1, shuffle = False)
 
 linear_est = tf.estimator.LinearClassifier(feature_columns=feature_columns)
+
+'''

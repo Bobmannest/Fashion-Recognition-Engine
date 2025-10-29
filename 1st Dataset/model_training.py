@@ -1,5 +1,5 @@
 from common import np, pd, plt, lay, tf
-from tensor import dftrain, dfeval, y_train, y_eval
+from titanic_dataset import dftrain, dfeval, y_train, y_eval
 from keras_layers import categorical, numeric, model
 
 #Converts pandas columns to NumPy arrays and stores them in a dictionary
