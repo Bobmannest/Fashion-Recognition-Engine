@@ -7,3 +7,6 @@ train = pd.read_csv('https://storage.googleapis.com/download.tensorflow.org/data
 test = pd.read_csv('https://storage.googleapis.com/download.tensorflow.org/data/iris_test.csv')
 
 #print(train.head())
+
+train = train.pop('Species')
+test = test.pop('Species')
