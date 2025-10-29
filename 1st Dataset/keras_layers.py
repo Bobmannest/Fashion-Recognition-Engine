@@ -1,5 +1,4 @@
 from tensorflow.keras.layers import StringLookup
-
 from common import np, pd, plt, lay, tf
 from titanic_dataset import dftrain, dfeval, y_train, y_eval
 
