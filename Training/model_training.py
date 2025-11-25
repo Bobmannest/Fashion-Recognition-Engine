@@ -1,6 +1,11 @@
 from common import np, pd, plt, lay, tf
+<<<<<<<< HEAD:Training/model_training.py
 from tensor import dftrain, dfeval, y_train, y_eval
 from keras_layers import categorical, model
+========
+from titanic_dataset import dftrain, dfeval, y_train, y_eval
+from keras_layers import categorical, numeric, model
+>>>>>>>> c0643be36236a61de4e9c3b4c03c6389fabf654f:1st Dataset/model_training.py
 
 #Converts pandas columns to NumPy arrays and stores them in a dictionary
 xdict = {name: dftrain[name].astype(str).values for name in categorical}
