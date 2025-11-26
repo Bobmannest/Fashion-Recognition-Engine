@@ -1,17 +1,7 @@
 from common import tf, k, np
+from color_codes import *
 from dataset import train_images, train_labels, test_images, test_labels
 from keras_layers import fashion_model
-
-class Bcolors:
-    HEADER = '\033[95m'
-    OKBLUE = '\033[94m'
-    OKCYAN = '\033[96m'
-    SUCCESS = '\033[92m'
-    WARNING = '\033[93m'
-    FAIL = '\033[91m'
-    END = '\033[0m'
-    BOLD = '\033[1m'
-    UNDERLINE = '\033[4m'
 
 fashion_model.fit(train_images, train_labels, epochs=10)
 print('Training Successful\n')
@@ -25,8 +15,8 @@ predictions = probability_model.predict(test_images)
 #Outcomes
 for num in range(len(predictions)):
     if test_labels[num] == np.argmax(predictions[num]):
-        outcome = f'{Bcolors.SUCCESS}Correct{Bcolors.END}'
+        outcome = f'{Colors.SUCCESS}Correct{Colors.END}'
     else:
-        outcome = f'{Bcolors.FAIL}Incorrect{Bcolors.END}'
+        outcome = f'{Colors.FAIL}Incorrect{Colors.END}'
 
     print(str(num) + ") Prediction:", np.argmax(predictions[num]), "| Actual:", test_labels[num], "| Outcome:", outcome)
