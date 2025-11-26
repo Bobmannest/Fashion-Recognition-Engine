@@ -1,6 +1,6 @@
 from tensorflow.keras.layers import StringLookup
 from common import np, pd, plt, lay, tf
-from tensor import df_train, df_test, y_train, y_test
+from dataset import df_train, df_test, y_train, y_test
 
 categorical = ['Pclass', 'Name', 'Sex' , 'SiblingsOrSpousesAboard', 'ParentsOrChildrenAboard']
 numeric = ['Age', 'Fare']

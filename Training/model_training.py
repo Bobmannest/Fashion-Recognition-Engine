@@ -1,5 +1,5 @@
 from common import np, pd, plt, lay, tf
-from tensor import df_train, df_test, y_train, y_test
+from dataset import df_train, df_test, y_train, y_test
 from keras_layers import categorical, numeric, model
 
 #Converts pandas columns to NumPy arrays and stores them in a dictionary
@@ -7,10 +7,9 @@ xdict = {name: df_train[name].astype(str).values for name in categorical}
 xdict_eval = {name: df_test[name].astype(str).values for name in categorical}
 
 model.compile(
-    optimizer='adam',  # Optimizer
+    optimizer='adam',
     # Loss function to minimize
     loss='binary_crossentropy',
-    # List of metrics to monitor
     metrics=['accuracy'],
 )
 
