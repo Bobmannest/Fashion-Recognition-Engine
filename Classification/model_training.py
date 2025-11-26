@@ -20,3 +20,4 @@ for num in range(len(predictions)):
         outcome = f'{Colors.FAIL}Incorrect{Colors.END}'
 
     print(str(num) + ") Prediction:", np.argmax(predictions[num]), "| Actual:", test_labels[num], "| Outcome:", outcome)
+    
