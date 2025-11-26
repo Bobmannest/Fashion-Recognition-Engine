@@ -19,7 +19,7 @@ print('Training Successful\n')
 test_loss, test_acc = fashion_model.evaluate(test_images, test_labels, verbose=2)
 print('Testing Successful\n')
 
-probability_model = k.Sequential([fashion_model, tf.keras.layers.Softmax()])
+probability_model = k.Sequential([fashion_model, k.layers.Softmax()])
 predictions = probability_model.predict(test_images)
 
 #Outcomes
@@ -29,4 +29,4 @@ for num in range(len(predictions)):
     else:
         outcome = f'{Bcolors.FAIL}Incorrect{Bcolors.END}'
 
-    print(num, ") Prediction:", np.argmax(predictions[num]), "| Actual:", test_labels[num], "| Outcome:", outcome)
+    print(str(num) + ") Prediction:", np.argmax(predictions[num]), "| Actual:", test_labels[num], "| Outcome:", outcome)
