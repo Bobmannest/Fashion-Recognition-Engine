@@ -6,7 +6,7 @@ class Bcolors:
     HEADER = '\033[95m'
     OKBLUE = '\033[94m'
     OKCYAN = '\033[96m'
-    GOOD = '\033[92m'
+    SUCCESS = '\033[92m'
     WARNING = '\033[93m'
     FAIL = '\033[91m'
     END = '\033[0m'
@@ -25,7 +25,7 @@ predictions = probability_model.predict(test_images)
 #Outcomes
 for num in range(len(predictions)):
     if test_labels[num] == np.argmax(predictions[num]):
-        outcome = f'{Bcolors.GOOD}Correct{Bcolors.END}'
+        outcome = f'{Bcolors.SUCCESS}Correct{Bcolors.END}'
     else:
         outcome = f'{Bcolors.FAIL}Incorrect{Bcolors.END}'
 
