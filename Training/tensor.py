@@ -1,26 +1,14 @@
 from common import np, pd, plt, lay, tf
+#Used to split database into training and test dataset
+from sklearn.model_selection import train_test_split
 
+
+df = pd.read_csv("titanic.csv")
+
+# Split into train and test (80% train, 20% test for example)
+df_train, df_test = train_test_split(df, test_size=0.2, random_state=42)
 #Datasets
-dftrain = pd.read_csv('https://storage.googleapis.com/tf-datasets/titanic/train.csv')
-dfeval = pd.read_csv('https://storage.googleapis.com/tf-datasets/titanic/eval.csv')
 
 #print(dftrain.head())
-y_train = dftrain.pop('survived')
-y_eval = dfeval.pop('survived')
-
-
-'''
-print(dftrain.loc[dftrain.shape[0]-1])
-
-
-#people who survived
-plt.hist(dftrain.survived, bins=20)
-plt.xlabel('Survived?')
-plt.ylabel('Frequency')
-
-#sex of survivors
-dftrain.groupby('sex').survived.mean().plot(kind='bar')
-
-
-#plt.show()
-'''
+y_train = df_train.pop('Survived')
+y_test = df_test.pop('Survived')

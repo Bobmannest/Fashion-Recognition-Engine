@@ -1,3 +1,4 @@
+#This is the outdated version for training
 '''
 from common import np, pd, plt, tf
 from tensor import dftrain, dfeval

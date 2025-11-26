@@ -1,16 +1,16 @@
 from tensorflow.keras.layers import StringLookup
 from common import np, pd, plt, lay, tf
-from titanic_dataset import dftrain, dfeval, y_train, y_eval
+from tensor import df_train, df_test, y_train, y_test
 
-categorical = ['sex', 'n_siblings_spouses', 'parch', 'class', 'deck', 'embark_town', 'alone']
-numeric = ['age', 'fare']
+categorical = ['Pclass', 'Name', 'Sex' , 'SiblingsOrSpousesAboard', 'ParentsOrChildrenAboard']
+numeric = ['Age', 'Fare']
 
 inputs = {}
 encoded_features = []
 
 #Each category gets a layer
 for name in categorical:
-    vocab = dftrain[name].fillna("").astype(str).unique()
+    vocab = df_train[name].fillna("").astype(str).unique()
 
     #Keras input layer with each feature being a string
     input_layer = tf.keras.Input(shape=(1,), dtype=tf.string, name=name)
