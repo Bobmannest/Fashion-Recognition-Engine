@@ -20,4 +20,16 @@ for num in range(len(predictions)):
         outcome = f'{Colors.FAIL}Incorrect{Colors.END}'
 
     print(str(num) + ") Prediction:", np.argmax(predictions[num]), "| Actual:", test_labels[num], "| Outcome:", outcome)
-    
+print("\n")
+
+image_id = 45
+prediction_image = test_images[image_id]
+#This is only necessary because keras is designed to make predictions based on batches
+prediction_image = (np.expand_dims(prediction_image,0))
+prediction = probability_model.predict(prediction_image)
+
+if test_labels[image_id] == np.argmax(prediction):
+    outcome = f'{Colors.SUCCESS}Correct{Colors.END}'
+else:
+    outcome = f'{Colors.FAIL}Incorrect{Colors.END}'
+print("TEST) Prediction:", np.argmax(prediction), "| Actual:", test_labels[image_id], "| Outcome:", outcome)
