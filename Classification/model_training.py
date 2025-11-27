@@ -1,6 +1,6 @@
-from common import tf, k, np
+from common import tf, k, np, plt
 from color_codes import *
-from dataset import train_images, train_labels, test_images, test_labels
+from dataset import class_names, train_images, train_labels, test_images, test_labels
 from keras_layers import fashion_model
 
 fashion_model.fit(train_images, train_labels, epochs=10)
@@ -22,7 +22,10 @@ for num in range(len(predictions)):
     print(str(num) + ") Prediction:", np.argmax(predictions[num]), "| Actual:", test_labels[num], "| Outcome:", outcome)
 print("\n")
 
-image_id = 45
+
+#Image prediction
+image_id = 32
+
 prediction_image = test_images[image_id]
 #This is only necessary because keras is designed to make predictions based on batches
 prediction_image = (np.expand_dims(prediction_image,0))
@@ -32,4 +35,14 @@ if test_labels[image_id] == np.argmax(prediction):
     outcome = f'{Colors.SUCCESS}Correct{Colors.END}'
 else:
     outcome = f'{Colors.FAIL}Incorrect{Colors.END}'
-print("TEST) Prediction:", np.argmax(prediction), "| Actual:", test_labels[image_id], "| Outcome:", outcome)
+print("TEST) Prediction:", np.argmax(prediction), "| Actual:", test_labels[image_id], "(" + class_names[train_labels[image_id]] + ")" + "| Outcome:", outcome)
+
+plt.figure(figsize=(2,2), dpi=750)
+plt.subplot(5,5,3)
+plt.xticks([])
+plt.yticks([])
+plt.grid(False)
+plt.imshow(train_images[image_id], cmap=plt.cm.binary)
+plt.show()
+
+
