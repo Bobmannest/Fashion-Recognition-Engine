@@ -10,6 +10,7 @@ fashion_model = k.Sequential([
 fashion_model.compile(
     optimizer='adam',
     # Loss function to minimize
+    # Logits are raw data values from the model that can be positive or negative
     loss=k.losses.SparseCategoricalCrossentropy(from_logits=True),
     metrics=['accuracy'],
 )
