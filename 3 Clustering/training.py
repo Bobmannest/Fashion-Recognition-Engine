@@ -33,13 +33,12 @@ model.fit(
 _, baseline_model_accuracy = model.evaluate(test_images, test_labels, verbose=0)
 print('Baseline test accuracy:', baseline_model_accuracy)
 
-_, keras_file = tempfile.mkstemp('.keras')
-print('Saving model to: ', keras_file )
+_, k_file = tempfile.mkstemp('.keras')
+print('Saving model to: ', k_file )
 
 try:
     # Saves the model for later use remember this!
-    k.models.save_model(model, keras_file, include_optimizer=False)
+    k.models.save_model(model, k_file, include_optimizer=False)
     print(f'{Colors.SUCCESS}Model saved successfully!{Colors.END}')
 except Exception as Ex:
-  print(f'{Colors.FAIL}Unable to save the model:', Ex, {Colors.END})
-
+    print(f'{Colors.FAIL}Unable to save the model:', Ex, {Colors.END})
