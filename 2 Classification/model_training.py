@@ -1,6 +1,7 @@
 from common import tf, k, np, plt
 from color_codes import *
 from dataset import class_names, train_images, train_labels, test_images, test_labels
+
 from keras_layers import fashion_model
 
 fashion_model.fit(train_images, train_labels, epochs=10)
