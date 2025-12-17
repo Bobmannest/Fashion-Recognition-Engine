@@ -1,8 +1,6 @@
-from common import tf, k, lay, os
+from common import tf, k, lay
 from color_codes import *
 import tensorflow_model_optimization as tfmop
-
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 
 model = k.models.load_model("models/model.h5")
 

@@ -1,7 +1,7 @@
-from common import tf, k, lay, os
+import tempfile, zipfile, os
+from common import tf, k, lay
 from color_codes import *
 from pathlib import Path
-import tempfile, zipfile
 
 (train_images, train_labels), (test_images, test_labels) = k.datasets.mnist.load_data()
 
@@ -15,20 +15,20 @@ model = k.Sequential([
     lay.MaxPooling2D(pool_size=(2, 2)),
     lay.Flatten(),
     lay.Dense(10)
-]); print('Model layers created')
+])
 
 model.compile(
     optimizer='adam',
     loss=k.losses.SparseCategoricalCrossentropy(from_logits=True),
     metrics=['accuracy']
-); print('Model Compiled')
+)
 
 model.fit(
     train_images,
     train_labels,
     validation_split=0.1, #0.1 or 10% of the data is used for validation the rest is training
     epochs=10
-); print('Model trained')
+); print(f'{Colors.SUCCESS}Model trained successfully!{Colors.END}')
 
 # Underscore is intentionally used to ignore the first value
 _, baseline_model_accuracy = model.evaluate(test_images, test_labels, verbose=0)
@@ -36,8 +36,6 @@ print('Baseline test accuracy:', baseline_model_accuracy)
 
 model_dir = Path("models")
 model_dir.mkdir(exist_ok=True)
-print('Saving model to:', model_dir )
-
 k_file = model_dir / "model.h5"
 
 try:
