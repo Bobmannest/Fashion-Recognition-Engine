@@ -1,6 +1,7 @@
-from common import tf, k, lay
+from common import tf, k, lay, os
 from color_codes import *
-import tempfile, zipfile, os
+from pathlib import Path
+import tempfile, zipfile
 
 (train_images, train_labels), (test_images, test_labels) = k.datasets.mnist.load_data()
 
@@ -33,12 +34,16 @@ model.fit(
 _, baseline_model_accuracy = model.evaluate(test_images, test_labels, verbose=0)
 print('Baseline test accuracy:', baseline_model_accuracy)
 
-_, k_file = tempfile.mkstemp('.keras')
-print('Saving model to: ', k_file )
+model_dir = Path("models")
+model_dir.mkdir(exist_ok=True)
+print('Saving model to:', model_dir )
+
+k_file = model_dir / "model.h5"
 
 try:
     # Saves the model for later use remember this!
-    k.models.save_model(model, k_file, include_optimizer=False)
+    model.save(k_file, include_optimizer=False)
     print(f'{Colors.SUCCESS}Model saved successfully!{Colors.END}')
 except Exception as Ex:
     print(f'{Colors.FAIL}Unable to save the model:', Ex, {Colors.END})
+
