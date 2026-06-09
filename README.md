@@ -24,7 +24,7 @@ This project utilises a neural network built with Keras to analyse image data an
 This project uses a publicly available fashion image dataset containing labelled 28×28 pixel grayscale images of clothing items. The model is trained to identify and classify items into their respective categories.
 
 ## Build Instructions
-1) Install Python version 3.13 or later
+1) Use Python version 3.13 or later
 2) Download all the necessary dependencies specified in the common.py file
 3) Navigate to the Fashion Classification directory
 4) Run main.py
