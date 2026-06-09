@@ -1,4 +1,32 @@
-Welcome to my repo where I aim to produce a number of TensorFlow machine learning models which use the Keras layers library to 
-produce and can perform tasks such as image and pattern recognition and data prediction. 
+# Fashion Classification Model
 
-This was achieved using publically available datasets which are input into the models as data values in order to train the models for more accurate predictions.
+A Python and TensorFlow-based machine learning application that classifies clothing items from publicly available fashion datasets using 28×28 pixel images. 
+This project utilises a neural network built with Keras to analyse image data and predict the category of clothing represented in each image.
+
+## Features
+
+* Image classification using TensorFlow and Keras
+* Accurately predicts clothing categories from 28×28 pixel images
+* User-friendly GUI for prediction outcomes and statistics
+* Fast inference with an average prediction time of approximately 0.02 seconds
+* Achieves over 88% peak classification accuracy on a 10,000-sample test dataset and 10 epochs
+
+## Technologies Used
+
+* Python
+* TensorFlow
+* Keras Layers
+* NumPy
+* Matplotlib
+
+## Dataset
+
+This project uses a publicly available fashion image dataset containing labelled 28×28 pixel grayscale images of clothing items. The model is trained to identify and classify items into their respective categories.
+
+## Build Instructions
+1) Install Python version 3.13 or later
+2) Download all the necessary dependencies specified in the common.py file
+3) Navigate to the Fashion Classification directory
+4) Run main.py
+
+
