@@ -19,7 +19,7 @@ This project utilises a neural network built with Keras to analyse image data an
 * NumPy
 * Matplotlib
 
-## Dataset
+## Datasets Used
 
 This project uses a publicly available fashion image dataset containing labelled 28×28 pixel grayscale images of clothing items. The model is trained to identify and classify items into their respective categories.
 
