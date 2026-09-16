@@ -1,5 +1,3 @@
-# Fashion Classification Model
-
 A Python and TensorFlow-based machine learning application that classifies clothing items from publicly available fashion datasets using 28×28 pixel images. 
 This project utilises a neural network built with Keras to analyse image data and predict the category of clothing represented in each image.
 
