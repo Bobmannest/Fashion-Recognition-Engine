@@ -5,6 +5,7 @@ This project utilises a neural network built with Keras to analyse image data an
 
 * Image classification using TensorFlow and Keras
 * Accurately predicts clothing categories from 28×28 pixel images
+* Data loading and manipulation using pandas and NumPy
 * User-friendly GUI for prediction outcomes and statistics
 * Fast inference with an average prediction time of approximately 0.02 seconds
 * Achieves over 88% peak classification accuracy on a 10,000-sample test dataset and 10 epochs
@@ -15,6 +16,7 @@ This project utilises a neural network built with Keras to analyse image data an
 * TensorFlow
 * Keras Layers
 * NumPy
+* pandas
 * Matplotlib
 
 ## Datasets Used
